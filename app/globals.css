@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* WARF brand tokens — dark-first identity (brand guidelines p.03) */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-obsidian: #171717;
+  --color-obsidian-2: #1f1f1f;
+  --color-obsidian-3: #262626;
+  --color-cloud: #f5f5f5;
+  --color-signal: #dc2626;
+  --color-signal-hover: #b91c1c;
+  /* Lighter red for small text on dark surfaces (AA contrast) */
+  --color-signal-soft: #f87171;
+  --color-mist: #a3a3a3;
+  --color-line: #3f3f3f;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-input: var(--input);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #171717;
+  --foreground: #f5f5f5;
+  --border: #3f3f3f;
+  --input: #525252;
+  --ring: #f5f5f5;
+  --primary: #dc2626;
+  --primary-foreground: #ffffff;
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-obsidian font-light text-cloud antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Visible keyboard focus on every interactive element */
+  :focus-visible {
+    outline: 3px solid var(--color-cloud);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+  .on-light :focus-visible {
+    outline-color: var(--color-obsidian);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-warf {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .grid-12 {
+    @apply grid grid-cols-1 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-x-8;
+  }
+  .eyebrow {
+    @apply flex items-center gap-3 text-sm font-bold tracking-wide text-mist;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block h-1.5 w-8 bg-signal;
+  }
+  .h-display {
+    @apply text-5xl leading-[0.98] font-black tracking-tight sm:text-6xl lg:text-7xl;
+  }
+  .h-section {
+    @apply text-4xl leading-[1.02] font-black tracking-tight sm:text-5xl;
+  }
+  .lead {
+    @apply text-lg leading-relaxed font-light text-cloud/85 sm:text-xl;
+  }
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-signal px-6 py-3 text-base font-bold text-white transition-colors hover:bg-signal-hover disabled:cursor-not-allowed disabled:opacity-70;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-cloud/70 px-6 py-3 text-base font-bold text-cloud transition-colors hover:bg-cloud hover:text-obsidian;
+  }
+  .card-warf {
+    @apply rounded-xl border border-line bg-obsidian p-6 sm:p-8;
+  }
+  .link-warf {
+    @apply font-bold underline decoration-signal decoration-2 underline-offset-4 hover:decoration-cloud;
+  }
+  /* Long-form legal text */
+  .prose-warf {
+    @apply max-w-3xl text-base leading-relaxed font-light text-cloud/90;
+  }
+  .prose-warf h2 {
+    @apply mt-12 mb-4 text-2xl font-bold text-cloud;
+  }
+  .prose-warf h3 {
+    @apply mt-8 mb-3 text-lg font-bold text-cloud;
+  }
+  .prose-warf p,
+  .prose-warf ul,
+  .prose-warf ol,
+  .prose-warf table {
+    @apply mb-4;
+  }
+  .prose-warf ul {
+    @apply list-disc space-y-2 pl-6 marker:text-signal;
+  }
+  .prose-warf ol {
+    @apply list-decimal space-y-2 pl-6 marker:font-bold marker:text-signal;
+  }
+  .prose-warf a {
+    @apply font-bold underline decoration-signal decoration-2 underline-offset-4 hover:decoration-cloud;
+  }
+  .prose-warf strong {
+    @apply font-bold text-cloud;
+  }
+  .prose-warf table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+  .prose-warf th {
+    @apply border-b border-line py-3 pr-4 align-top font-bold text-cloud;
+  }
+  .prose-warf td {
+    @apply border-b border-line py-3 pr-4 align-top;
+  }
+  .pending {
+    @apply rounded bg-signal/15 px-1.5 py-0.5 font-bold text-signal-soft;
+  }
+}
